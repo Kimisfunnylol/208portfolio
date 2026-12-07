@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bean_Boutique</title>
+<link href="bean_boutique.css" rel="stylesheet" type="text/css">
+</head>
+
+
+<body>
+<header>
+	<!-- add the logo later -->
+	<div class="coffee">
+		<h1>Bean Boutique</h1>
+        <img src="Images/beans.png" alt="trans img of coffee beans">
+	</div>
+	<nav>
+		<ul>
+			<li><a href="home_page.html">Home Page</a></li>
+			<li><a href="coffeb.html">Coffee Selection</a></li>
+			<li><a href="equipments.html">Brewing Equipment</a></li>
+			<li><a href="events.html">Events & Workshops</a></li>
+			<li><a href="cart.html">Shopping Cart</a></li>
+			<li><a href="offers.html">Special offers & Subscriptions</a></li>
+		</ul>
+	</nav>
+</header>
+<main>
+        <section id="cart-section">
+            <h1>Shopping Cart</h1>
+
+            <!--- if user's cart is empty, it will display dis -->
+            <p id="empty-cart-msg">Your cart is currently empty!</p>
+            
+            <!-- if not, then this -->
+            <!-- this is in table bc if there r items then the checkout page will be displayed --> 
+            <table class="cart-table" id="cart-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!! ADD JS HERE LATER --> 
+
+
+
+                <!-- JavaScript will dynamically insert products inside this empty <tbody> -->
+                <tbody id="cart-items"></tbody>
+            </table>
+
+            <div class="summary" id="summary" style="display: none;">
+                <h3>Total: $<span id="total">0.00</span></h3>
+                <a href="#" class="btn-checkout">Proceed to Checkout</a>
+            </div>
+        </section>
+</main>
+
+<footer>
+
+	<div class="bean_foot">
+		<h3>ㅤCopyright ©2026 All rights reserved | Bean Boutique</h3>
+	</div>
+</footer>
+</body>
+
+</html>

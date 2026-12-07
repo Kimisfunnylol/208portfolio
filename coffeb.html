@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bean_Boutique</title>
+<link href="bean_boutique.css" rel="stylesheet" type="text/css">
+</head>
+
+
+<body>
+<header>
+	<!-- add the logo later -->
+	<div class="coffee">
+		<h1>Bean Boutique</h1>
+        <img src="Images/beans.png" alt="trans img of coffee beans">
+	</div>
+	<nav>
+		<ul>
+			<li><a href="home_page.html">Home Page</a></li>
+			<li><a href="coffeb.html">Coffee Selection</a></li>
+			<li><a href="equipments.html">Brewing Equipment</a></li>
+			<li><a href="events.html">Events & Workshops</a></li>
+			<li><a href="cart.html">Shopping Cart</a></li>
+			<li><a href="offers.html">Special offers & Subscriptions</a></li>
+		</ul>
+	</nav>
+</header>
+<main>
+        <section class="coffee_blends">
+            <h2>Our Unique Coffee Blends!</h2>
+        </section>
+
+
+<div id="plugins">
+    <div class="plugin_placeholder">
+        <!-- Added id and onkeyup -->
+        <input type="text" id="animated_search" placeholder="Search coffee blends" onkeyup="filterCoffee()">
+    </div>
+
+    <div class="plugin_placeholder">
+        <!-- Added id and onchange -->
+        <select id="coffee_filter" onchange="filterCoffee()">
+            <option value="all">All Blends</option>
+            <option value="espresso">Espresso Blends</option>
+            <option value="breakfast">Breakfast Blends</option>
+            <option value="house">House Blends</option>
+        </select>
+    </div>
+</div>
+
+<p id="search_result"></p>
+
+
+
+        <!-- shows users the coffees that r avaiablable-->
+        
+<div id="typesof_cof">
+    <div class="product_grid">
+        
+        <article class="coffee_sec" data-category="espresso">
+            <img src="Images/pecan.jpg" alt="pic of texac pecan">
+            <h2>Texas Pecan</h2>
+            <p class="description">An intense expresso blend, frothy and nutty.</p>
+            <p class="taste"><b>Tasting notes:</b> Bold, woody and refreshing.</p>
+            <p class="brewing_method"><b>Recommended Brewing:</b> Espresso Machine, Moka Pot</p>
+            <button>Add to Cart</button>
+        </article>
+
+        <article class="coffee_sec" data-category="espresso">
+            <img src="Images/tonic.jpg" alt="picture of brew haven tonic bag">
+            <h2>Brew Haven Tonic</h2>
+            <p class="description">Effervescent expresso blend, crisp citrusy and refreshing.</p>
+            <p class="taste"><b>Tasting notes:</b> Crisp and highly bittersweet.</p>
+            <p class="brewing_method"><b>Recommended Brewing:</b> Espresso Machine</p>
+            <button>Add to Cart</button>
+        </article>
+
+        <article class="coffee_sec" data-category="breakfast">
+            <img src="Images/velvet.jpg" alt="picture of VB brew bag">
+            <h2>Velvet Brew</h2>
+            <p class="description">A breakfast blend, comforting hot drink with floral and a rich creamy finish.</p>
+            <p class="taste"><b>Tasting notes:</b> Silky, floral, sweet and creamy.</p>
+            <p class="brewing_method"><b>Recommended Brewing:</b> AeroPress, French Press</p>
+            <button>Add to Cart</button>
+        </article>
+
+        <article class="coffee_sec" data-category="breakfast">
+            <img src="Images/golden.jpg" alt="picture of KOFIKA brew bag">
+            <h2>Kofika Golden</h2>
+            <p class="description">A breakfast blend, short hot drink where the coffee is lifted by the citrus aroma.</p>
+            <p class="taste"><b>Tasting notes:</b> Punchy, bright, fruity and light</p>
+            <p class="brewing_method"><b>Recommended Brewing:</b> Expresso Machine</p>
+            <button>Add to Cart</button>
+        </article>
+
+        <article class="coffee_sec" data-category="house">
+            <img src="Images/fig.jpg" alt="picture of spiced brandy brew bag">
+            <h2>Spiced Figed</h2>
+            <p class="description">A house blend, comforting latte with a fruit sweetness and caramelized crust.</p>
+            <p class="taste"><b>Tasting notes:</b> Deep, jammy, sweet and fruity.</p>
+            <p class="brewing_method"><b>Recommended Brewing:</b> Moka Pot, Percolator</p>
+            <button>Add to Cart</button>
+        </article>
+
+        <article class="coffee_sec" data-category="house">
+            <img src="Images/cold.jpg" alt="picture of brasa doce bag">
+            <h2>Drift Cold Brew</h2>
+            <p class="description">An iced home blend delivering a sweet, savory cream and earthy brew.</p>
+            <p class="taste"><b>Tasting notes:</b> Sweet-savory, creamy and deep.</p>
+            <p class="brewing_method"><b>Recommended Brewing:</b> Cold Brew, French Press</p>
+            <button>Add to Cart</button>
+        </article>
+
+    </div>
+</div>
+</main>
+
+       
+
+
+
+<footer>
+    <!-- add the FOOTER CLASS LATER -->
+    <div class="bean_foot">
+        <h3>ㅤCopyright ©2026 All rights reserved | Bean Boutique</h3>
+    </div>
+</footer>
+
+<script>
+function filterCoffee() {
+    let searchText = document.getElementById('animated_search').value.toLowerCase();
+    let selectedCategory = document.getElementById('coffee_filter').value.toLowerCase();
+    let cards = document.getElementsByClassName('coffee_sec');
+
+    for (let i = 0; i < cards.length; i++) {
+        let card = cards[i];
+        let title = card.querySelector('h3').innerText.toLowerCase();
+        let description = card.querySelector('.description').innerText.toLowerCase();
+        let cardCategory = card.getAttribute('data-category').toLowerCase();
+
+        let matchesSearch = title.includes(searchText) || description.includes(searchText);
+        let matchesCategory = (selectedCategory === "all") || (cardCategory === selectedCategory);
+
+        if (matchesSearch && matchesCategory) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    }
+}
+</script>
+</body>
+
+</html>
